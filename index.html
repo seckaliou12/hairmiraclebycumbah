@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Hair Miracle By Cumbah</title>
+  <meta name="description" content="Produits capillaires naturels - Révélez la beauté de vos cheveux." />
+  <link rel="stylesheet" href="style.css" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@500;700&family=Inter:wght@400;600&display=swap" rel="stylesheet">
+</head>
+<body>
+  <header class="site-header">
+    <div class="brand">
+      <img src="assets/logo.png" alt="Logo Hair Miracle By Cumbah" />
+      <div class="brand-text">
+        <span class="brand-name">Hair Miracle</span>
+        <span class="brand-sub">By Cumbah</span>
+      </div>
+    </div>
+    <nav class="nav">
+      <button class="nav-toggle" aria-label="Ouvrir le menu">☰</button>
+      <ul class="nav-links">
+        <li><a href="#home">Accueil</a></li>
+        <li><a href="#shop">Boutique</a></li>
+        <li><a href="#about">À propos</a></li>
+        <li><a href="#contact">Contact</a></li>
+      </ul>
+    </nav>
+    <button id="cartBtn" class="cart-btn" aria-label="Voir le panier">🛒 <span id="cartCount">0</span></button>
+  </header>
+
+  <section id="home" class="hero fade-in">
+    <img class="hero-bg" src="assets/hero.svg" alt="Hair Miracle By Cumbah hero" />
+    <div class="hero-content">
+      <h1>Révélez la beauté de vos cheveux</h1>
+      <p>Des formules naturelles et efficaces pour nourrir, protéger et faire briller vos cheveux.</p>
+      <a href="#shop" class="btn primary">Voir la boutique</a>
+    </div>
+  </section>
+
+  <section id="shop" class="section fade-in">
+    <h2 class="section-title">Nos Produits</h2>
+    <div id="productGrid" class="product-grid" aria-live="polite"></div>
+  </section>
+
+  <section id="about" class="section fade-in">
+    <h2 class="section-title">À propos</h2>
+    <p>
+      Chez <strong>Hair Miracle By Cumbah</strong>, nous mettons la nature au cœur de nos soins.
+      Nos produits sont pensés pour renforcer la fibre capillaire, stimuler la croissance et
+      sublimer la brillance de toutes les textures de cheveux.
+    </p>
+  </section>
+
+  <section id="contact" class="section fade-in contact">
+    <h2 class="section-title">Contact</h2>
+    <p>WhatsApp : <a href="https://wa.me/221774283306" target="_blank" rel="noopener">+221 774283306</a></p>
+    <form id="contactForm" class="contact-form" onsubmit="return sendContact(event)">
+      <input type="text" id="name" placeholder="Votre nom" required />
+      <input type="email" id="email" placeholder="Votre e-mail" required />
+      <textarea id="message" rows="4" placeholder="Votre message" required></textarea>
+      <button type="submit" class="btn">Envoyer</button>
+    </form>
+  </section>
+
+  <footer class="site-footer">
+    <p>&copy; <span id="year"></span> Hair Miracle By Cumbah — Tous droits réservés.</p>
+  <p><strong>Paiement Sendwave :</strong> +221 77 428 33 06</p><p><strong>Email :</strong> <a href="mailto:seckaliou2000@gmail.com">seckaliou2000@gmail.com</a></p>
+    <div id="payment-options" style="margin-top:20px;">
+        <h3>Choisir un mode de paiement</h3>
+        <label><input type="radio" name="payment-method" value="whatsapp" checked> WhatsApp</label><br>
+        <label><input type="radio" name="payment-method" value="sendwave"> Sendwave</label>
+    </div>
+    
+</footer>
+
+  <!-- Panier Drawer -->
+  <aside id="cartDrawer" class="cart-drawer" aria-hidden="true" aria-labelledby="cartTitle" role="dialog">
+    <div class="cart-header">
+      <h3 id="cartTitle">Votre Panier</h3>
+      <button id="closeCart" class="close">&times;</button>
+    </div>
+    <div id="cartItems" class="cart-items"></div>
+    <div class="cart-footer">
+      <div class="total-line"><span>Total</span><span id="cartTotal">0 CFA</span></div>
+      <button id="checkoutBtn" class="btn primary">Payer via WhatsApp</button>
+    </div>
+  </aside>
+
+  <div id="overlay" class="overlay"></div>
+
+  <script src="script.js"></script>
+</body>
+</html>
