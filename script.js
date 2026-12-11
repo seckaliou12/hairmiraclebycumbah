@@ -1,9 +1,15 @@
 // Product data (you can edit/add products here)
 const PRODUCTS = [
-  { id: 1, name: "Huile nourrissante", price: 5000, img: "assets/product1.svg" },
-  { id: 2, name: "Shampoing doux", price: 4500, img: "assets/product2.svg" },
-  { id: 3, name: "Masque réparateur", price: 6500, img: "assets/product3.svg" }
+  { id: 1, name: "Huile nourrissante", price: 5000, img: "assets/product1.jpg", desc: "Nourrit en profondeur, adoucit et redonne de la brillance aux cheveux secs et ternes. Idéale en soin quotidien ou en bain d'huile." },
+  { id: 2, name: "Shampoing doux", price: 4500, img: "assets/product2.jpg", desc: "Nettoie en douceur sans agresser le cuir chevelu. Une mousse légère qui laisse les cheveux propres, souples et faciles à démêler." },
+  { id: 3, name: "Masque réparateur", price: 6500, img: "assets/product3.jpg", desc: "Répare et fortifie la fibre capillaire. Un soin intense pour les cheveux abîmés, cassants ou qui manquent de vitalité." }
 ];
+
+const WA_PHONE = '221774283306';
+function orderOnWhatsApp(p, qty=1){
+  const msg = encodeURIComponent(`Bonjour! Je souhaite commander :\n• ${p.name} x${qty} — ${formatCFA(p.price*qty)}\nMerci de me confirmer la disponibilité.`);
+  window.open(`https://wa.me/${WA_PHONE}?text=${msg}`, '_blank');
+}
 
 // Helpers
 const formatCFA = (n)=> new Intl.NumberFormat('fr-FR').format(n) + ' CFA';
@@ -23,15 +29,21 @@ function renderProducts(){
     card.innerHTML = `
       <img src="${p.img}" alt="${p.name}" />
       <h3>${p.name}</h3>
+      <p class="product-desc">${p.desc}</p>
       <div class="price">${formatCFA(p.price)}</div>
       <div class="qty-row">
         <input type="number" min="1" value="1" aria-label="Quantité pour ${p.name}"/>
         <button class="btn add">Ajouter</button>
       </div>
+      <button class="btn whatsapp-order">💬 Commander sur WhatsApp</button>
     `;
     card.querySelector('.add').addEventListener('click', ()=>{
       const qty = parseInt(card.querySelector('input').value || '1', 10);
       addToCart(p.id, qty);
+    });
+    card.querySelector('.whatsapp-order').addEventListener('click', ()=>{
+      const qty = parseInt(card.querySelector('input').value || '1', 10);
+      orderOnWhatsApp(p, qty);
     });
     grid.appendChild(card);
   });
